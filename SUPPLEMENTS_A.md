@@ -9,7 +9,7 @@ Both are formalized in Lean 4.35 (§5). Nothing in `paper.md` depends on this fi
 
 ## 1. What these bounds are, and what they are not
 
-The bounds of Theorem A, and of this supplement, describe the **construction** used in the proof, not the true location of the least witness. The construction mostly doubles, taking an odd backward step only when it is needed for steering. Least witnesses come from taking odd backward steps (the step $x \mapsto (x-1)/q$) greedily, whenever they are available. To control that greedy process one would need to understand how the residues of the orbit are distributed, which is of the same kind of difficulty as the Collatz conjecture itself or the normality of familiar constants. That is out of reach.
+The bounds of Theorem A, and of this supplement, describe the **construction** used in the proof, not the true location of the least witness. The construction mostly doubles, taking an odd backward step only when it is needed for steering. By observatiomln, least witnesses come from taking odd backward steps (the step $x \mapsto (x-1)/q$) greedily, whenever they are available. To control that greedy process one would need to understand how the residues of the orbit are distributed, which is out of reach.
 
 So the gap between proved and observed bounds is expected, and large. For $q = 5$, $t = 1$, a search of the backward tree finds predecessors in every class modulo $5^4 = 625$ below $2^{22}$. The Single-Step Theorem, the best bound proved here, gives $2^{2500}$. The aim of this supplement is narrower: to find out where the construction itself can be made much tighter, and to prove exactly that much.
 
@@ -86,14 +86,3 @@ These follow from `paper.md` by substitution or bookkeeping. They are recorded f
 ## 6. Lean 4.35
 
 Both theorems are machine-checked in Lean 4.35 core, without Mathlib. Each depends only on the axioms `[propext, Quot.sound]` (no `Classical.choice`).
-
-| Statement | Lean | File |
-| --- | --- | --- |
-| Theorem 1 | `Collatz.single_step` | `lean/Collatz/SingleStep.lean` |
-| Step 1 of Theorem 1 (lifting the exponent) | `lte_forward`, `lte_period` | same |
-| Theorem 2 | `Collatz.binary_cover` | `lean/Collatz/BinaryCover.lean` |
-| $\gamma \le \lambda_H s_0$ for Theorem A's least covering length | `Collatz.leastCover_le` | same |
-
-In Lean, "every prime factor of $m$ divides $q$" is stated as $m \mid q^J$ for some $J$, and "$t \bmod q \in H_q$" as $t \equiv 2^i \pmod q$ for some $i$. Theorem A in Lean is stated with the least covering length, so `leastCover_le` is all that is needed to apply Theorem 2 to it.
-
-The earlier contents of this file have been redistributed. The corollaries of Theorem A (no congruence obstruction, infinitude, sufficiency, cycles) now follow from the Absorption Corollary in `SUPPLEMENTS_B.md`. The explicit trapped classes belong to Theorem B and are also treated in `SUPPLEMENTS_B.md`.
