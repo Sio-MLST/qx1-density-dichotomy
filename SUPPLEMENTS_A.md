@@ -19,7 +19,7 @@ So the gap between proved and observed bounds is expected, and large. For $`q = 
 
 ### 1.2 Notation
 
-Notation follows `paper.md`. Throughout, $`q > 1`$ is odd, $`d`$ is the order of $`2`$ modulo $`q`$, $`2^d = 1 + qu`$, $`\kappa`$ is as in `paper.md` §1, and $`H_q = \langle 2 \rangle \subseteq (\mathbb{Z}/q)^\times`$.
+Notation follows `paper.md`. Throughout, $`q \gt 1`$ is odd, $`d`$ is the order of $`2`$ modulo $`q`$, $`2^d = 1 + qu`$, $`\kappa`$ is as in `paper.md` §1, and $`H_q = \langle 2 \rangle \subseteq (\mathbb{Z}/q)^\times`$.
 
 **The modulus.** A modulus factors as $`m = 2^\alpha m_q m'`$, where every prime of $`m_q`$ divides $`q`$ and $`\gcd(m', 2q) = 1`$. Put $`M = m_q m'`$.
 
@@ -79,7 +79,7 @@ The factor $`2^{a_0+dk} t`$ is prime to $`qm`$, because $`t`$ is prime to $`q`$ 
 
 **Step 3 (the class recurs with period $`m`$).** We have $`q c_{k+m} + 1 = 2^{dm}(q c_k + 1)`$, and $`qm \mid 2^{dm} - 1`$ by Step 1. So $`q(c_{k+m} - c_k) = (2^{dm} - 1)(q c_k + 1)`$ is divisible by $`qm`$, which gives $`c_{k+m} \equiv c_k \pmod m`$. The sequence $`c_k, c_{k+m}, c_{k+2m}, \dots`$ is strictly increasing and stays in the class of $`r`$.
 
-**Step 4 (size).** Let $`w = c_{k+mn}`$ with $`n`$ least such that $`w > B`$. If $`n = 0`$, then $`a_0 + dk \le d + d(m-1) = dm`$, so $`w < 2^{dm} t`$. If $`n \ge 1`$, then $`c_{k+m(n-1)} \le B`$ and
+**Step 4 (size).** Let $`w = c_{k+mn}`$ with $`n`$ least such that $`w \gt B`$. If $`n = 0`$, then $`a_0 + dk \le d + d(m-1) = dm`$, so $`w < 2^{dm} t`$. If $`n \ge 1`$, then $`c_{k+m(n-1)} \le B`$ and
 ```math
 q w + 1 = 2^{dm}\bigl(q\,c_{k+m(n-1)} + 1\bigr) \le 2^{dm}(qB + 1),
 ```
@@ -93,7 +93,7 @@ so $`w < 2^{dm}(B+1)`$. In both cases $`w \le (B+1)\,t\,2^{dm}`$. $`\square`$
 
 ## 3. The Binary Covering Lemma
 
-**Theorem 2 (Binary Covering Lemma).** Let $`m' > 1`$ be odd with $`\gcd(m', q) = 1`$. Let $`\lambda_H \ge 1`$ be such that $`q^{\lambda_H} \in H`$, and let $`s_0`$ satisfy $`m' < 2^{s_0}`$. Then $`A_{\lambda_H s_0} = \mathbb{Z}/m'`$, and hence
+**Theorem 2 (Binary Covering Lemma).** Let $`m' \gt 1`$ be odd with $`\gcd(m', q) = 1`$. Let $`\lambda_H \ge 1`$ be such that $`q^{\lambda_H} \in H`$, and let $`s_0`$ satisfy $`m' < 2^{s_0}`$. Then $`A_{\lambda_H s_0} = \mathbb{Z}/m'`$, and hence
 ```math
 \gamma(q, m') \le \lambda_H\, s_0 .
 ```
@@ -140,11 +140,11 @@ E^*(1) = \alpha + d\, q^\alpha m_q + \max\bigl(\lceil \log_2(m_q + 1) \rceil,\; 
 
 **Proof.** With $`\kappa = 0`$ and $`m' = 1`$ we have $`u_q = 1`$, $`K = 0`$, $`e = 1`$, $`P = d`$, $`s = 1`$, $`B_0(1) = 0`$, $`M = m_q`$, $`\widetilde{W}_0 = q^\alpha m_q`$ and $`\widetilde{Q}_0 = d\, q^\alpha m_q`$, and `paper.md` Proposition 1 allows $`a = 1`$. Substituting into $`E^*(1)`$ gives the formula.
 
-For the upper bound, $`\log_2 q > 1`$ gives $`m^{\log_2 q} = q^\alpha m_q^{\log_2 q} \ge q^\alpha m_q`$.
+For the upper bound, $`\log_2 q \gt 1`$ gives $`m^{\log_2 q} = q^\alpha m_q^{\log_2 q} \ge q^\alpha m_q`$.
 * If $`m_q = 1`$ (so $`\alpha \ge 1`$), both arguments of the $`\max`$ are below $`d`$.
-* If $`m_q \ge 3`$, then $`m_q^{\log_2 q} - m_q \ge m_q^{1.584} - m_q > \tfrac12 \lceil \log_2(m_q+1) \rceil`$. Multiplying by $`d\,q^\alpha \ge 2`$ absorbs the first argument of the $`\max`$ into $`d\,m^{\log_2 q}`$, and the second is below $`d`$. $`\square`$
+* If $`m_q \ge 3`$, then $`m_q^{\log_2 q} - m_q \ge m_q^{1.584} - m_q \gt \tfrac12 \lceil \log_2(m_q+1) \rceil`$. Multiplying by $`d\,q^\alpha \ge 2`$ absorbs the first argument of the $`\max`$ into $`d\,m^{\log_2 q}`$, and the second is below $`d`$. $`\square`$
 
-For $`\alpha = 0`$ the Single-Step Theorem is far sharper: the exponent is linear in $`m`$, not of order $`m^{\log_2 q}`$. For $`\alpha > 0`$ the factor $`q^\alpha`$ comes from the $`q`$-adic precision $`q^n m_q`$ ($`n \le \alpha`$) needed by the $`2`$-adic tail (`paper.md`, Lemma 8), and one-step witnesses cannot help, because for large $`k`$ they all lie in the single class $`-q^{-1} \pmod{2^\alpha}`$.
+For $`\alpha = 0`$ the Single-Step Theorem is far sharper: the exponent is linear in $`m`$, not of order $`m^{\log_2 q}`$. For $`\alpha \gt 0`$ the factor $`q^\alpha`$ comes from the $`q`$-adic precision $`q^n m_q`$ ($`n \le \alpha`$) needed by the $`2`$-adic tail (`paper.md`, Lemma 8), and one-step witnesses cannot help, because for large $`k`$ they all lie in the single class $`-q^{-1} \pmod{2^\alpha}`$.
 
 ### 4.2 Number of steps
 
@@ -165,7 +165,7 @@ T_{\mathrm{odd}} = n + s + \kappa + 1 \le \alpha + s + \kappa + 1,
 T \le 2\alpha + s + \kappa + 1 + \widetilde{Q}_0 + dq^K - 1 + (s-1)J_0^* P + B_0(1) + (\kappa+1)dq + \bigl\lfloor (\alpha + 1)\log_2 q + \log_2(B + M + 1) \bigr\rfloor.
 ```
 
-When $`m' > 1`$, moreover $`\alpha + s \le \log_2 m + \kappa + \gamma + 2`$.
+When $`m' \gt 1`$, moreover $`\alpha + s \le \log_2 m + \kappa + \gamma + 2`$.
 
 **Proof.** The construction has four stages.
 * **Tail** (`paper.md` Lemmas 7, 8). $`w \to y_s`$ follows a parity word of length $`\alpha`$ with $`n \le \alpha`$ ones. That is $`\alpha + n`$ steps, $`n`$ of them odd.
@@ -185,7 +185,7 @@ a_s \le \widetilde{Q}_0 + \lfloor (\alpha+1)\log_2 q + \log_2(B+M+1) \rfloor.
 ```
 Summing the four stages, with $`n \le \alpha`$, gives the bounds.
 
-For the last claim, $`e_q \le e \le m'`$, and when $`K \ge 1`$ minimality of $`K`$ gives $`e_q \ge 3^K > 2^K`$. So $`2^{\alpha + K} \le 2^\alpha m' \le m`$, and $`\alpha + s = \alpha + K + \kappa + \gamma + 2 \le \log_2 m + \kappa + \gamma + 2`$. $`\square`$
+For the last claim, $`e_q \le e \le m'`$, and when $`K \ge 1`$ minimality of $`K`$ gives $`e_q \ge 3^K \gt 2^K`$. So $`2^{\alpha + K} \le 2^\alpha m' \le m`$, and $`\alpha + s = \alpha + K + \kappa + \gamma + 2 \le \log_2 m + \kappa + \gamma + 2`$. $`\square`$
 
 ### 4.3 Table of exponents
 
