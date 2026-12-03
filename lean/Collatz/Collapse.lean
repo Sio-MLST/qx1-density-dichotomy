@@ -107,20 +107,40 @@ theorem nodup_map_on' {f : Nat → Nat} : ∀ {l : List Nat},
     have := h b (List.mem_cons_of_mem _ hb) a (List.mem_cons_self ..) hfb
     exact hnd'.1 (this ▸ hb)
 
+theorem cl_one_add_sub {n : Nat} (h : 0 < n) : 1 + (n - 1) = n := by omega
+theorem cl_of_sub {x y : Nat} (h1 : 1 ≤ x) (h : x - 1 = y) : x = 1 + y := by omega
+theorem cl_sub_absurd {a b c : Nat} (h1 : a ≤ b - c) (h2 : b < a) : False := by omega
+theorem cl_mod_zero {g : Nat} (hG : 0 < g) (h : 0 = 1 % g) : g = 1 := by
+  match Nat.lt_or_ge 1 g with
+  | Or.inl h' => rw [Nat.mod_eq_of_lt h'] at h; exact absurd h (by decide)
+  | Or.inr h' => exact Nat.le_antisymm h' hG
+theorem cl_lt_mul {x g j U : Nat} (hj : x - 1 = g * j) (hx : x < U) (hpos : 0 < x) : g * j < U := by
+  omega
+theorem cl_len {a b : Nat} (h1 : a ≤ b) (h2 : b + 1 = a) : False := by omega
+theorem cl_A1 {a1 A o s : Nat} (h : 1 ≤ a1) (hA : a1 + o * s = A) : 1 ≤ A := by omega
+theorem cl_a_le {A d a : Nat} (hm : (A - 1) % d < d) (ha : (A - 1) % d + 1 = a) : a ≤ d := by omega
+theorem cl_Aa {A d a : Nat} (hA1 : 1 ≤ A) (hdm : d * ((A - 1) / d) + (A - 1) % d = A - 1)
+    (ha : (A - 1) % d + 1 = a) : A = a + d * ((A - 1) / d) := by omega
+
+theorem cl_lt_of_mul_lt {g j U : Nat} (h : g * j < g * U) : j < U :=
+  match Nat.lt_or_ge j U with
+  | Or.inl h' => h'
+  | Or.inr h' => absurd h (Nat.not_lt.2 (Nat.mul_le_mul_left g h'))
+
 /-- Surjectivity: for r' a unit mod u_q with r' ≡ 1 (mod g₀), the values r'·h^s cover
     every class modulo u_q that is ≡ 1 (mod g₀). -/
 theorem cover_classes (hq : 1 < q) (hodd : q % 2 = 1) {o r W : Nat}
     (hgo : g0q q ∣ 2 ^ o - 1) (hδ : Nat.Coprime ((2 ^ o - 1) / g0q q) (ustar q))
     (hr : Nat.Coprime r (uqq q)) (hrg : r % g0q q = 1 % g0q q) (hW : W % g0q q = 1 % g0q q) :
-    ∃ s, r * (2 ^ o) ^ s % uqq q = W % uqq q := by
+    ∃ s, s < ustar q ∧ r * (2 ^ o) ^ s % uqq q = W % uqq q := by
   have hU := uqq_pos hq hodd
   have hUs := ustar_pos hq hodd
-  have hG : 0 < g0q q := Nat.gcd_pos_of_pos_left _ (by omega)
+  have hG : 0 < g0q q := Nat.gcd_pos_of_pos_left _ (Nat.lt_trans Nat.zero_lt_one hq)
   have hGU : g0q q ∣ uqq q := Nat.gcd_dvd_right _ _
   have hh : 2 ^ o % g0q q = 1 % g0q q := by
     have := Nat.one_le_two_pow (n := o)
     obtain ⟨j, hj⟩ := hgo
-    have e : 2 ^ o = 1 + g0q q * j := by omega
+    have e : 2 ^ o = 1 + g0q q * j := cl_of_sub this hj
     rw [e, Nat.add_mul_mod_self_left]
   -- every value is ≡ 1 mod g₀
   have hval : ∀ s, r * (2 ^ o) ^ s % uqq q % g0q q = 1 % g0q q := by
@@ -134,7 +154,7 @@ theorem cover_classes (hq : 1 < q) (hodd : q % 2 = 1) {o r W : Nat}
     have hcop : Nat.Coprime (r * (2 ^ o) ^ s1) (uqq q) :=
       Nat.Coprime.mul_left hr (Nat.Coprime.pow_left _ (Nat.Coprime.pow_left _ (coprime_two_uqq hq hodd)))
     have e : r * (2 ^ o) ^ s2 = r * (2 ^ o) ^ s1 * ((2 ^ o) ^ (s2 - s1)) := by
-      rw [Nat.mul_assoc, ← Nat.pow_add]; congr 2; omega
+      rw [Nat.mul_assoc, ← Nat.pow_add]; congr 2; exact (Nat.add_sub_cancel' (Nat.le_of_lt h12)).symm
     have hge : 1 ≤ (2 ^ o) ^ (s2 - s1) := Nat.pow_pos (Nat.two_pow_pos o)
     have hd := Nat.dvd_of_mod_eq_zero (Nat.sub_mod_eq_zero_of_mod_eq heq.symm)
     have e2 : r * (2 ^ o) ^ s2 - r * (2 ^ o) ^ s1 =
@@ -142,11 +162,13 @@ theorem cover_classes (hq : 1 < q) (hodd : q % 2 = 1) {o r W : Nat}
       rw [e, Nat.mul_sub, Nat.mul_one]
     rw [e2] at hd
     have hd' := Nat.Coprime.dvd_of_dvd_mul_left (Nat.Coprime.symm hcop) hd
-    have := Nat.le_of_dvd (by omega) (ustar_dvd hq hodd hgo hδ hd')
-    omega
+    exact cl_sub_absurd (Nat.le_of_dvd (Nat.sub_pos_of_lt h12) (ustar_dvd hq hodd hgo hδ hd')) h2
   -- pigeonhole
-  refine Classical.byContradiction fun hno => ?_
-  have hne : ∀ s, f s ≠ W % uqq q := fun s h => hno ⟨s, h⟩
+  match (inferInstance : Decidable (∃ s, s < ustar q ∧ f s = W % uqq q)) with
+  | isTrue h => exact h
+  | isFalse hno =>
+  exfalso
+  have hne : ∀ s, s < ustar q → f s ≠ W % uqq q := fun s hs h => hno ⟨s, hs, h⟩
   let M := (List.range (ustar q)).map (fun j => (1 + g0q q * j) % uqq q)
   have hmemM : ∀ x, x < uqq q → x % g0q q = 1 % g0q q → x ∈ M := by
     intro x hx hxg
@@ -156,22 +178,20 @@ theorem cover_classes (hq : 1 < q) (hodd : q % 2 = 1) {o r W : Nat}
       subst h0
       have hg1 : g0q q = 1 := by
         rw [Nat.zero_mod] at hxg
-        match Nat.lt_or_ge 1 (g0q q) with
-        | Or.inl h => rw [Nat.mod_eq_of_lt h] at hxg; omega
-        | Or.inr h => omega
-      refine ⟨ustar q - 1, List.mem_range.2 (by omega), ?_⟩
+        exact cl_mod_zero hG hxg
+      refine ⟨ustar q - 1, List.mem_range.2 (Nat.sub_lt hUs Nat.one_pos), ?_⟩
       have e := uqq_eq q
       rw [hg1, Nat.one_mul] at e ⊢
-      rw [e, show 1 + (ustar q - 1) = ustar q by omega, Nat.mod_self]
+      rw [e, cl_one_add_sub hUs, Nat.mod_self]
     | Or.inr hpos =>
       have hd : g0q q ∣ x - 1 :=
         Nat.dvd_of_mod_eq_zero (Nat.sub_mod_eq_zero_of_mod_eq (by rw [hxg]))
       obtain ⟨j, hj⟩ := hd
       have e := uqq_eq q
       refine ⟨j, List.mem_range.2 ?_, ?_⟩
-      · have : g0q q * j < g0q q * ustar q := by omega
-        exact Nat.lt_of_mul_lt_mul_left this
-      · rw [← hj, show 1 + (x - 1) = x by omega, Nat.mod_eq_of_lt hx]
+      · have : g0q q * j < g0q q * ustar q := by rw [← e]; exact cl_lt_mul hj hx hpos
+        exact cl_lt_of_mul_lt this
+      · rw [← hj, cl_one_add_sub hpos, Nat.mod_eq_of_lt hx]
   have hWin : W % uqq q ∈ M :=
     hmemM _ (Nat.mod_lt _ hU) (by rw [Nat.mod_mod_of_dvd _ hGU]; exact hW)
   let L := (List.range (ustar q)).map f
@@ -185,12 +205,12 @@ theorem cover_classes (hq : 1 < q) (hodd : q % 2 = 1) {o r W : Nat}
     | Or.inr (Or.inr h) => exact absurd hxy.symm (hinj y x h hx)
   have hsub : ∀ x ∈ L, x ∈ rem (W % uqq q) M := by
     intro x hx
-    obtain ⟨s, _, rfl⟩ := List.mem_map.1 hx
-    exact mem_rem (hne s) (hmemM _ (Nat.mod_lt _ hU) (hval s))
+    obtain ⟨s, hs, rfl⟩ := List.mem_map.1 hx
+    exact mem_rem (hne s (List.mem_range.1 hs)) (hmemM _ (Nat.mod_lt _ hU) (hval s))
   have h1 := nodup_length_le _ hLnd hsub
   have h2 := rem_length hWin
   simp only [L, M, List.length_map, List.length_range] at h1 h2
-  omega
+  exact cl_len h1 h2
 
 /-- Key step: if z ∈ V_q has an out-edge, then for every Y it has a successor z' with
     c₀(z') ≡ Y (mod u_q). -/
@@ -215,15 +235,15 @@ theorem successor_any (hq : 1 < q) (hodd : q % 2 = 1) {o z z1 : Nat}
   have hWg : (q * Y + 1) % g0q q = 1 % g0q q := by
     rw [Nat.add_mod, Nat.mod_eq_zero_of_dvd (Nat.dvd_trans hGq (Nat.dvd_mul_right q Y)),
       Nat.zero_add, Nat.mod_mod]
-  obtain ⟨s, hs⟩ := cover_classes hq hodd hgo hδ hrc hrg hWg
+  obtain ⟨s, _, hs⟩ := cover_classes hq hodd hgo hδ hrc hrg hWg
   -- exponent A = a₁ + o s, reduced to a ∈ [1, d]
   generalize hA : a1 + o * s = A
-  have hA1 : 1 ≤ A := by have := hsp.1; omega
+  have hA1 : 1 ≤ A := cl_A1 hsp.1 hA
   generalize hadef : (A - 1) % dq q + 1 = a
-  have ha1d : 1 ≤ a := by omega
-  have hadd : a ≤ dq q := by have := Nat.mod_lt (A - 1) hd1; omega
+  have ha1d : 1 ≤ a := by rw [← hadef]; exact Nat.succ_pos _
+  have hadd : a ≤ dq q := cl_a_le (Nat.mod_lt (A - 1) hd1) hadef
   have hAa : A = a + dq q * ((A - 1) / dq q) := by
-    have := Nat.div_add_mod (A - 1) (dq q); omega
+    exact cl_Aa hA1 (Nat.div_add_mod (A - 1) (dq q)) hadef
   have hpowA : 2 ^ A % Nqq q = 2 ^ a % Nqq q := by rw [hAa]; exact pow_Nqq_of_dvd hq hodd a
   -- 2^a z₁ ≡ qY + 1 (mod u_q)
   have hkey : 2 ^ a * z1 % uqq q = (q * Y + 1) % uqq q := by
@@ -237,8 +257,7 @@ theorem successor_any (hq : 1 < q) (hodd : q % 2 = 1) {o z z1 : Nat}
     have e : 2 ^ a * 2 ^ (a * (dq q - 1)) = (2 ^ dq q) ^ a := by
       rw [← Nat.pow_add, ← Nat.pow_mul]; congr 1
       rw [Nat.mul_sub, Nat.mul_one, Nat.mul_comm (dq q) a]
-      have : a ≤ a * dq q := Nat.le_mul_of_pos_right a hd1
-      omega
+      exact Nat.add_sub_cancel' (Nat.le_mul_of_pos_right a hd1)
     rw [e]; exact pow_mod_one _ _ _ (pow_d_mod_Nqq hq hodd)
   have hinvU : 2 ^ a * 2 ^ (a * (dq q - 1)) % uqq q = 1 % uqq q := by
     rw [← Nat.mod_mod_of_dvd _ hUN, hinvN, Nat.mod_mod_of_dvd _ hUN]
@@ -266,7 +285,7 @@ theorem successor_any (hq : 1 < q) (hodd : q % 2 = 1) {o z z1 : Nat}
     rw [Nat.add_comm _ 1, Nat.add_comm _ 1] at hN
     have h2 := mod_eq_of_add_mod_eq hN
     rw [Nqq_eq, Nat.mul_mod_mul_left, Nat.mul_mod_mul_left] at h2
-    exact Nat.eq_of_mul_eq_mul_left (by omega) h2
+    exact Nat.eq_of_mul_eq_mul_left (Nat.lt_trans Nat.zero_lt_one hq) h2
 
 /-- Collapse Theorem (Rule 2). If g₀ ∣ 2^o − 1 and (2^o − 1)/g₀ is prime to u_q*,
     then every backward chain in R_q(t) of a Theorem B target t has at most one odd
