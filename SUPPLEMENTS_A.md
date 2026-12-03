@@ -23,7 +23,7 @@ Notation follows `paper.md`. Throughout, $`q > 1`$ is odd, $`d`$ is the order of
 
 **The covering length.** Let $`e`$ be the order of $`2`$ modulo $`m'`$, and let $`H = \langle 2 \rangle \subseteq (\mathbb{Z}/m')^\times`$. For $`k \ge 1`$ let
 ```math
-A_k = \left\{ \sum_{i<k} q^i h_i \;:\; h_i \in H \right\} \subseteq \mathbb{Z}/m'.
+A_k = \left\{ \sum_{i\lt k} q^i h_i \;:\; h_i \in H \right\} \subseteq \mathbb{Z}/m'.
 ```
 The **covering length** $`\gamma = \gamma(q, m')`$ is the least $`k`$ with $`A_k = \mathbb{Z}/m'`$ (`paper.md`, Lemma 3).
 
@@ -173,7 +173,7 @@ When $`m' > 1`$, moreover $`\alpha + s \le \log_2 m + \kappa + \gamma + 2`$.
 
 From Lemma 5, Lemma 12 and Step 4 of `paper.md` §4,
 ```math
-\lambda_0 + \sum_{l<s} a_l \le dq^K - 1 + (s-1)J_0^* P + B_0(a),
+\lambda_0 + \sum_{l\lt s} a_l \le dq^K - 1 + (s-1)J_0^* P + B_0(a),
 ```
 with $`a = 1`$ in case 2.
 
