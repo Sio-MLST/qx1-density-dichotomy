@@ -10,11 +10,11 @@ All three are formalized in Lean 4.35. Sections 4 and 6 describe the residue gra
 
 ## 1. Notation
 
-Notation follows `paper.md`. Throughout, $`q > 1`$ is odd, $`d = \mathrm{ord}_q(2)`$, $`2^d = 1 + qu`$, $`\alpha_p = v_p(q)`$, $`\nu_p = v_p(u)`$, $`u_q = \prod_{p \mid q} p^{\nu_p}`$, $`N_q = q u_q`$, $`\kappa = \max_{p \mid q} \lceil \nu_p / \alpha_p \rceil`$, and $`H_q = \langle 2 \rangle \subseteq (\mathbb{Z}/q)^\times`$. The residue graph $`\mathcal{G}_q`$ has vertex set $`V_q`$ and edges $`z \to z'`$ whenever $`z' \equiv c_0(z) \pmod{u_q}`$; $`R_{\mathrm{core}} \subseteq V_q`$ is as in `paper.md` §1. Put
+Notation follows `paper.md`. Throughout, $`q \gt 1`$ is odd, $`d = \mathrm{ord}_q(2)`$, $`2^d = 1 + qu`$, $`\alpha_p = v_p(q)`$, $`\nu_p = v_p(u)`$, $`u_q = \prod_{p \mid q} p^{\nu_p}`$, $`N_q = q u_q`$, $`\kappa = \max_{p \mid q} \lceil \nu_p / \alpha_p \rceil`$, and $`H_q = \langle 2 \rangle \subseteq (\mathbb{Z}/q)^\times`$. The residue graph $`\mathcal{G}_q`$ has vertex set $`V_q`$ and edges $`z \to z'`$ whenever $`z' \equiv c_0(z) \pmod{u_q}`$; $`R_{\mathrm{core}} \subseteq V_q`$ is as in `paper.md` §1. Put
 ```math
 g_0 = \gcd(q, u_q) = \prod_{p \mid q} p^{\min(\alpha_p,\, \nu_p)}, \qquad u_q^* = \frac{u_q}{g_0} = \prod_{p \mid q} p^{\max(0,\, \nu_p - \alpha_p)}.
 ```
-Every prime of $`u_q^*`$ divides $`g_0`$, and $`\gcd(q/g_0,\, u_q^*) = 1`$. We call $`q`$ a **Wieferich-type multiplier** if $`g_0 > 1`$, equivalently $`\kappa \ge 1`$; the first ones are $`21, 39, 55, 57, 105`$. A **Wieferich prime** is a prime $`p`$ with $`p^2 \mid 2^{p-1} - 1`$; the known ones are $`1093`$ and $`3511`$.
+Every prime of $`u_q^*`$ divides $`g_0`$, and $`\gcd(q/g_0,\, u_q^*) = 1`$. We call $`q`$ a **Wieferich-type multiplier** if $`g_0 \gt 1`$, equivalently $`\kappa \ge 1`$; the first ones are $`21, 39, 55, 57, 105`$. A **Wieferich prime** is a prime $`p`$ with $`p^2 \mid 2^{p-1} - 1`$; the known ones are $`1093`$ and $`3511`$.
 
 **Targets.** By the dichotomy of `paper.md`, a target $`t \ge 1`$ is either **dense** (some element of $`R_q(t)`$ satisfies (H), and Theorem A applies) or **trapped** (none does, and Theorem B applies). By Proposition 1, $`t`$ is dense if and only if $`\mathcal{G}_q`$ has a path of length $`\kappa`$ from $`t \bmod N_q`$.
 
@@ -34,7 +34,7 @@ When $`\kappa \ge 1`$, the target $`t = 1`$ is trapped with $`m(1) = 1`$: here $
 
 1. the backward chains in $`R_q(t)`$ have exactly the lengths $`0, 1, \dots, m`$;
 2. $`\lvert R_q(t) \bmod 2^n \rvert \le (n+1)^{m+1}`$ and $`\lvert R_q(t) \cap [1, X] \rvert = O_q((\log X)^{m+1})`$;
-3. these bounds are sharp: $`\lvert R_q(t) \cap [1, X] \rvert \ge c_1 (\log_2 X)^{m+1}`$ for large $`X`$, and $`\lvert R_q(t) \bmod 2^n \rvert \ge c_2\, n^{m+1}`$, with $`c_1, c_2 > 0`$ depending on $`q`$ and $`t`$.
+3. these bounds are sharp: $`\lvert R_q(t) \cap [1, X] \rvert \ge c_1 (\log_2 X)^{m+1}`$ for large $`X`$, and $`\lvert R_q(t) \bmod 2^n \rvert \ge c_2\, n^{m+1}`$, with $`c_1, c_2 \gt 0`$ depending on $`q`$ and $`t`$.
 
 **Proof.** *Chains give paths.* The proof of Theorem B(1) turns a chain $`w_{n+1} \to w_n \to \dots \to w_1 \to t`$ into the path $`t \to w_1 \to \dots \to w_n`$ of residues mod $`N_q`$.
 
@@ -105,7 +105,7 @@ Let $`\mathcal{T}_q \subseteq \mathbb{Z}/N_q`$ be the trapped residues and $`\de
 
 For $`q = 301 = 7 \cdot 43`$ ($`d = 42`$, $`g_0 = u_q = 7`$, $`H_q \bmod 7 = \{1, 2, 4\}`$), part 1 marks $`168`$ of the $`294`$ classes of $`V_{301}`$ as having no out-edge.
 
-**Proposition 6 (the image of $`R_q(1)`$ modulo $`2^d - 1`$).** Suppose $`g_0 > 1`$ and let $`T_u = \{x : u \mid x\} \cup \{x : x \bmod (2^d - 1) \in \langle 2 \rangle\}`$. Then $`R_q(1) \subseteq T_u`$, and $`R_q(1) \bmod (2^d - 1) = T_u \bmod (2^d - 1)`$, a set of exactly $`d + q`$ classes.
+**Proposition 6 (the image of $`R_q(1)`$ modulo $`2^d - 1`$).** Suppose $`g_0 \gt 1`$ and let $`T_u = \{x : u \mid x\} \cup \{x : x \bmod (2^d - 1) \in \langle 2 \rangle\}`$. Then $`R_q(1) \subseteq T_u`$, and $`R_q(1) \bmod (2^d - 1) = T_u \bmod (2^d - 1)`$, a set of exactly $`d + q`$ classes.
 
 **Proof.** *Backward closure.* Since $`g_0 \mid u`$ and $`g_0 \mid qx`$, we have $`u \nmid qx + 1`$. So $`qx + 1 \equiv 2^i \pmod{qu}`$, which forces $`d \mid i`$ and hence $`u \mid x`$. *Counting.* The $`d`$ powers of $`2`$ are prime to $`u`$, so they are disjoint from the $`q`$ multiples of $`u`$. All are attained: the former by the $`2^i`$, the latter by $`(2^{dj} - 1)/q = u S_j`$ for $`1 \le j \le q`$, since $`S_j \bmod q`$ is a bijection by Lemma 2(2). $`\square`$
 
