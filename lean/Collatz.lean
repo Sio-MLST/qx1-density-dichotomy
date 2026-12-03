@@ -1,6 +1,7 @@
 import Collatz.GeneralTheoremAProof
 import Collatz.GeneralTheoremB
 import Collatz.Absorption
+import Collatz.Depth
 
 #print axioms Collatz.prop1_two_to_three_short
 #print axioms Collatz.edge_to_ca
@@ -15,3 +16,5 @@ import Collatz.Absorption
 #print axioms Collatz.absorption_reach
 #print axioms Collatz.periodic_dense
 #print axioms Collatz.absorption_sufficient
+#print axioms Collatz.depth_exact
+#print axioms Collatz.depth_trapped
