@@ -11,7 +11,9 @@ Both are formalized in Lean 4.35. Nothing in `paper.md` depends on this file.
 
 ### 1.1 What these bounds are, and what they are not
 
-The bounds of Theorem A, and of this supplement, describe the **construction** used in the proof, not the true location of the least witness. The construction mostly doubles, taking an odd backward step only when it is needed for steering. By observation, least witnesses come from taking odd backward steps (the step $`x \mapsto (x-1)/q`$) greedily, whenever they are available. To control that greedy process one would need to understand how the residues of the orbit are distributed, which is out of reach.
+The bounds of Theorem A, and of this supplement, describe the **construction** used in the proof, not the true location of the least witness. The construction mostly doubles, taking an odd backward step only when it is needed for steering.
+
+By observation, least witnesses come from taking odd backward steps (the step $`x \mapsto (x-1)/q`$) greedily, whenever they are available. To control that greedy process one would need to understand how the residues of the orbit are distributed, which is out of reach.
 
 So the gap between proved and observed bounds is expected, and large. For $`q = 5`$, $`t = 1`$, a search of the backward tree finds predecessors in every class modulo $`5^4 = 625`$ below $`2^{22}`$. The Single-Step Theorem, the best bound proved here, gives $`2^{2500}`$. The aim of this supplement is narrower: to find out where the construction itself can be made much tighter, and to prove exactly that much.
 
