@@ -36,5 +36,5 @@ In Lean 4.35 these report only `[propext, Quot.sound]`; in particular `Classical
 
 * `paper.md`: the paper (Proposition 1, Theorem A, Theorem B, and the profinite derivation).
 * `SUPPLEMENTS_A.md`: sharper witness bounds for Theorem A — the Single-Step Theorem (linear exponent for $q$-adic moduli when $\kappa = 0$) and the Binary Covering Lemma (logarithmic covering length). Both formalized in Lean 4.35.
-* `SUPPLEMENTS_B.md`: the Depth Theorem, the Absorption Corollary and the Collapse Theorem for Theorem B targets, the residue graph near a trap, and the first multipliers with deep traps. The three named results are formalized in Lean 4.35.
+* `SUPPLEMENTS_B.md`: the Depth Theorem, the Absorption Corollary and the Collapse Theorem for Theorem B targets, the residue graph near a trap, and deep traps: every depth occurs, and for almost all q traps are arbitrarily deep. The three named results are formalized in Lean 4.35.
 * `lean/`: the Lean 4.35 formalization.

@@ -6,7 +6,7 @@ Theorem B of `paper.md` says that a target $`t`$ none of whose predecessors sati
 * the **Absorption Corollary** (§3): every forward orbit enters the dense targets within $`\kappa + 1`$ odd steps and never leaves them; every cycle is dense; every arithmetic progression is sufficient;
 * the **Collapse Theorem** (§5): under a simple condition on $`2`$ modulo $`g_0`$, every trap has depth at most $`1`$, however large $`\kappa`$ is.
 
-All three are formalized in Lean 4.35. Sections 4 and 6 describe the residue graph near a trap, and the multipliers where the collapse fails. Nothing in `paper.md` depends on this file.
+All three are formalized in Lean 4.35. Section 4 describes the residue graph near a trap. Section 6 shows that, where the collapse fails, traps can be arbitrarily deep, and that for almost every $`q`$ they are: for every $`L`$, the odd $`q`$ with a trap of depth at least $`L`$ have density $`1`$. Nothing in `paper.md` depends on this file.
 
 ## 1. Notation
 
@@ -139,7 +139,7 @@ Then $`z' \equiv 2^{-a} \pmod q`$, so $`z' \in V_q`$ with $`a_0(z') = a`$; next,
 
 *Step 4.* Take $`Y = c_1`$, the vertex of $`R_{\mathrm{core}}`$ with a self-loop (`paper.md`, proof of Proposition 1). Then $`t \to z' \to c_1 \to c_1 \to \cdots`$ is a path of length $`\kappa`$ from $`t`$, so $`t`$ is dense. $`\square`$
 
-**Examples.** The condition holds whenever $`u_q`$ is a power of a single non-Wieferich prime $`p`$: then $`g_0 = p^{\alpha}`$, $`o = \mathrm{ord}_{p^\alpha}(2)`$ and $`v_p(2^o - 1) = \alpha`$. It also holds for $`q = 2715, 3135, 4065`$ ($`g_0 = 15`$, $`2^4 - 1 = 15`$) and for $`q = 4137`$ ($`g_0 = 21`$, $`u_q^* = 7`$, $`(2^6 - 1)/21 = 3`$). Together with Theorem 9 below, it covers every $`q \lt 7959`$. For $`q = 57, 111, 219, 285`$ ($`u_q = 9`$, $`\kappa = 2`$) and $`q = 489`$ ($`u_q = 81`$, $`\kappa = 4`$) it gives $`\kappa_{\mathrm{trap}} = 1`$, with $`\delta_{\mathrm{dense}}(57) = 4/19`$ and $`\delta_{\mathrm{dense}}(489) = 36/163`$.
+**Examples.** The condition holds whenever $`u_q`$ is a power of a single non-Wieferich prime $`p`$: then $`g_0 = p^{\alpha}`$, $`o = \mathrm{ord}_{p^\alpha}(2)`$ and $`v_p(2^o - 1) = \alpha`$. It also holds for $`q = 2715, 3135, 4065`$ ($`g_0 = 15`$, $`2^4 - 1 = 15`$) and for $`q = 4137`$ ($`g_0 = 21`$, $`u_q^* = 7`$, $`(2^6 - 1)/21 = 3`$). For $`q = 57, 111, 219, 285`$ ($`u_q = 9`$, $`\kappa = 2`$) and $`q = 489`$ ($`u_q = 81`$, $`\kappa = 4`$) it gives $`\kappa_{\mathrm{trap}} = 1`$, with $`\delta_{\mathrm{dense}}(57) = 4/19`$ and $`\delta_{\mathrm{dense}}(489) = 36/163`$.
 
 When the condition fails at a single prime, the same argument, run step by step, bounds how long the obstruction can last.
 
@@ -161,7 +161,7 @@ S_l = \{\, r \bmod u_q : r \equiv c_0(z_l) \pmod{p^{M_l}} \,\}.
 
 At $`l = L^*`$ we get $`S_{L^*} = \mathbb{Z}/u_q`$, so some vertex reached in $`L^*`$ steps has an edge to $`c_1`$, and $`z_0`$ is dense. Hence a trapped vertex has $`L \le L^* - 1`$, that is $`m \le L^*`$. $`\square`$
 
-For $`\delta = 0`$ this is the Collapse Theorem in the single-prime case. On the three multipliers of the next section the bound is attained:
+For $`\delta = 0`$ this is the Collapse Theorem in the single-prime case. On three of the multipliers of §6.4 the bound is attained:
 
 | $`q`$ | $`\delta_3`$ | $`\nu_3 - \alpha_3`$ | bound | $`\kappa_{\mathrm{trap}}`$ |
 | --- | --- | --- | --- | --- |
@@ -169,69 +169,135 @@ For $`\delta = 0`$ this is the Collapse Theorem in the single-prime case. On the
 | 10887 | 2 | 1 | 2 | 2 |
 | 11571 | 1 | 1 | 2 | 2 |
 
-## 6. Where the collapse fails
+## 6. Deep traps
 
-**Theorem 9 (the first deep traps).** The odd $`q \lt 12000`$ with $`\kappa_{\mathrm{trap}}(q) \ge 2`$ are exactly the following three.
+When the condition of Theorem 7 fails, traps can be deeper than $`1`$. This section shows that they can be arbitrarily deep, and that for almost every $`q`$ they are.
+
+### 6.1 Prime chains
+
+For distinct odd primes $`p_0, \dots, p_{i-1}`$ put
+```math
+E_i(p_0, \dots, p_{i-1}) = \operatorname{lcm}_{0 \le j \lt i}\ \mathrm{ord}_{p_j^{\,i+2-j}}(2).
+```
+A **prime chain of length $`L \ge 1`$ in $`q`$** consists of distinct odd primes $`p_0, \dots, p_{L-1}`$ and a prime $`r`$, all dividing $`q`$, such that
+1. $`p_j \parallel q`$ for every $`j`$;
+2. $`E_i(p_0, \dots, p_{i-1}) \mid \mathrm{ord}_{p_i}(2)`$ for $`1 \le i \le L - 1`$;
+3. $`p_{L-1} \mid \mathrm{ord}_r(2)`$.
+
+**Lemma 8 (chain lemma).** If $`q`$ contains a prime chain of length $`L`$, then $`q`$ has a trapped target $`t`$ with $`m(t) = L`$, and $`\kappa \ge L`$. In particular $`\kappa_{\mathrm{trap}}(q) \ge L`$.
+
+**Proof.** *Valuations.* Every $`\mathrm{ord}_{p^\alpha}(2)`$ with $`p^\alpha \parallel q`$ divides $`d`$. By condition 2 with $`i = L - 1`$, $`\mathrm{ord}_{p_j^{\,L+1-j}}(2) \mid d`$ for $`j \le L - 2`$, so $`v_{p_j}(2^d - 1) \ge L + 1 - j`$; as $`\alpha_{p_j} = 1`$, this says $`\nu_{p_j} \ge L - j`$. By condition 3, $`p_{L-1} \mid d`$, and $`\mathrm{ord}_{p_{L-1}}(2) \mid d`$ is prime to $`p_{L-1}`$, so Lemma 1(2) gives $`\nu_{p_{L-1}} \ge 1`$. Hence
+```math
+p_j^{\,L-j} \mid u_q, \qquad p_j \mid g_0 \qquad (0 \le j \le L-1), \qquad \kappa \ge \nu_{p_0} \ge L.
+```
+*The target.* Let $`\sigma_k = 1 + q + \dots + q^{k-1}`$, so that $`\sigma_0 = 0`$, $`\sigma_k \equiv 1 \pmod q`$ for $`k \ge 1`$, and $`\sigma_k - 1 = q\,\sigma_{k-1}`$. Since $`2^d \equiv 1 \pmod{u_q}`$, we may choose $`t = 1 + qj`$ with $`c_0(t) = u + 2^d j \equiv \sigma_{L-1} \pmod{u_q}`$. Then $`t \in V_q`$ and $`a_0(t) = d`$.
+
+*Every path from $`t`$ has length at most $`L - 1`$.* Let $`t = z_0 \to z_1 \to \cdots`$ be a path, with $`a_r = a_0(z_r)`$. We show by induction on $`r \le L - 1`$ that
+```math
+c_0(z_r) \equiv \sigma_{L-1-r} \pmod{p_j^{\,L-r-j}} \qquad (0 \le j \le L - 1 - r).
+```
+For $`r = 0`$ this is the choice of $`t`$. Suppose it holds for $`r - 1`$, and put $`i = L - r \ge 1`$. Then $`c_0(z_{r-1}) \equiv \sigma_i \equiv 1 \pmod{p_i}`$, and $`p_i \mid g_0`$, so compatibility of the edge $`z_{r-1} \to z_r`$ gives $`2^{a_r} \equiv 1 \pmod{p_i}`$. So $`\mathrm{ord}_{p_i}(2) \mid a_r`$, hence $`E_i \mid a_r`$, hence $`2^{a_r} \equiv 1 \pmod{p_j^{\,i+2-j}}`$ for every $`j \lt i`$. Since $`z_r \equiv c_0(z_{r-1}) \equiv \sigma_i \pmod{p_j^{\,i+1-j}}`$,
+```math
+q\, c_0(z_r) = 2^{a_r} z_r - 1 \equiv \sigma_i - 1 = q\,\sigma_{i-1} \pmod{p_j^{\,i+1-j}},
+```
+and dividing by $`q`$, which $`p_j`$ divides exactly once, gives the claim for $`r`$. At $`r = L - 1`$ the claim reads $`c_0(z_{L-1}) \equiv \sigma_0 = 0 \pmod{p_0}`$. As $`p_0 \mid g_0`$ and $`0`$ is not a unit, $`z_{L-1}`$ has no out-edge (Proposition 5).
+
+*Some path has length $`L - 1`$.* Put $`z_0 = t`$ and $`z_r \equiv \sigma_{L-r} \pmod{N_q}`$ for $`1 \le r \le L - 1`$. Each $`z_r \equiv 1 \pmod q`$, so $`z_r \in V_q`$ with $`a_0(z_r) = d`$. Since $`N_q \mid 2^d - 1`$,
+```math
+q\, c_0(z_r) = 2^d z_r - 1 \equiv \sigma_{L-r} - 1 = q\,\sigma_{L-1-r} \pmod{N_q},
+```
+so $`c_0(z_r) \equiv \sigma_{L-1-r} \pmod{u_q}`$ for $`1 \le r \le L-1`$, and the same holds for $`r = 0`$ by the choice of $`t`$. Hence $`z_{r+1} \equiv \sigma_{L-1-r} \equiv c_0(z_r) \pmod{u_q}`$, and $`z_0 \to z_1 \to \dots \to z_{L-1}`$ is a path.
+
+So $`L(t) = L - 1 \lt \kappa`$. By Proposition 1, $`t`$ is trapped, and $`m(t) = L`$. $`\square`$
+
+### 6.2 Every depth occurs
+
+**Theorem 9 (every depth occurs).** For every $`L \ge 1`$ there is a squarefree $`q`$ with a trapped target of depth exactly $`L`$.
+
+**Proof.** Let $`p_0 = 3`$. For $`1 \le i \le L - 1`$ let $`E_i = E_i(p_0, \dots, p_{i-1})`$ and let $`p_i`$ be a primitive prime divisor of $`2^{E_i} - 1`$, so that $`\mathrm{ord}_{p_i}(2) = E_i`$. It exists by Zsigmondy's theorem, since $`E_i \ge \mathrm{ord}_{27}(2) = 18`$. Inductively $`v_3(E_i) = i + 1`$: the term $`\mathrm{ord}_{3^{i+2}}(2) = 2 \cdot 3^{i+1}`$ has $`v_3 = i + 1`$, and for $`1 \le j \lt i`$ the term $`\mathrm{ord}_{p_j^{\,i+2-j}}(2)`$ divides $`E_j\, p_j^{\,i+1-j}`$, which has $`v_3 = j + 1 \le i`$. So the orders $`2, E_1, \dots, E_{L-1}`$ are distinct, and so are the primes. Finally let $`r`$ be a prime factor of $`2^{p_{L-1}} - 1`$ (for $`L = 1`$, of $`2^3 - 1`$); its order is the odd prime $`p_{L-1}`$, which differs from every even $`E_j`$ and from $`2`$, so $`r`$ is a new prime. Then $`q = p_0 p_1 \cdots p_{L-1}\, r`$ is squarefree and contains a prime chain of length $`L`$. Apply Lemma 8. $`\square`$
+
+For $`L = 1`$ this gives $`q = 3 \cdot 7 = 21`$. For $`L = 3`$ it gives $`q = 3 \cdot 19 \cdot p_2 \cdot r`$ with $`p_2`$ a primitive prime divisor of $`2^{19494} - 1`$, where $`19494 = 2 \cdot 3^3 \cdot 19^2`$.
+
+### 6.3 Deep traps are typical
+
+Densities below are natural densities within the odd integers.
+
+**Lemma 10.** For every $`E \ge 1`$, the primes $`r`$ with $`E \mid \mathrm{ord}_r(2)`$ have positive density among the primes. In particular the sum of their reciprocals diverges.
+
+**Proof.** Write $`e = v_2(E)`$. Call a prime $`r \nmid 2E`$ *good* if
+1. for every odd prime $`\ell \mid E`$: $`v_\ell(r - 1) = v_\ell(E)`$, and $`2`$ is not an $`\ell`$-th power mod $`r`$;
+2. if $`e \ge 1`$: $`v_2(r - 1) = e + 2`$, and $`2`$ is not a fourth power mod $`r`$.
+
+A good prime has $`E \mid \mathrm{ord}_r(2)`$. Write $`2 \equiv g^k \pmod r`$ with $`g`$ a primitive root; then $`(r-1)/\mathrm{ord}_r(2) = \gcd(k, r - 1)`$. For odd $`\ell \mid E`$, condition 1 says $`\ell \nmid k`$, so $`v_\ell(\mathrm{ord}_r(2)) = v_\ell(r-1) = v_\ell(E)`$. If $`e \ge 1`$, then $`r \equiv 1 \pmod 8`$, so $`2`$ is a square and $`k`$ is even; not a fourth power means $`v_2(\gcd(k, r-1)) = 1`$, so $`v_2(\mathrm{ord}_r(2)) = e + 1`$.
+
+Good primes have positive density by Chebotarev's theorem. Let $`M = 2^{e+3} \prod_{\ell \mid E,\ \ell \text{ odd}} \ell^{\,v_\ell(E)+1}`$, $`F = \mathbb{Q}(\zeta_M)`$, and $`K = F(2^{1/4}, 2^{1/\ell} : \ell \mid E \text{ odd})`$, a Galois extension of $`\mathbb{Q}`$. The congruence conditions on $`r`$ concern $`r \bmod M`$, that is the restriction of $`\mathrm{Frob}_r`$ to $`F`$. Given them, $`r \equiv 1 \pmod{8\ell}`$, so $`2`$ is a fourth (resp. $`\ell`$-th) power mod $`r`$ exactly when $`r`$ splits completely in $`\mathbb{Q}(i, 2^{1/4})`$ (resp. $`\mathbb{Q}(\zeta_\ell, 2^{1/\ell})`$), that is when $`\mathrm{Frob}_r`$ fixes $`2^{1/4}`$ (resp. $`2^{1/\ell}`$). So the good primes are the unramified $`r`$ whose Frobenius lies in a certain union $`C`$ of conjugacy classes of $`\mathrm{Gal}(K/\mathbb{Q})`$, and it suffices to show $`C \ne \varnothing`$.
+
+Choose $`a \in (\mathbb{Z}/M)^\times`$ with $`v_\ell(a - 1) = v_\ell(E)`$ for odd $`\ell \mid E`$ and $`a \equiv 1 + 2^{e+2} \pmod{2^{e+3}}`$ (or $`a \equiv 1 \pmod 8`$ if $`e = 0`$), and let $`\sigma_0 \in \mathrm{Gal}(K/\mathbb{Q})`$ restrict to $`a`$ on $`F`$. Since $`\sqrt 2 \in F`$, $`\zeta_\ell \in F`$, and the fields $`\mathbb{Q}(2^{1/4})`$, $`\mathbb{Q}(2^{1/\ell})`$ are not normal over $`\mathbb{Q}`$, hence not contained in the abelian field $`F`$, we have $`[F(2^{1/4}) : F] = 2`$ and $`[F(2^{1/\ell}) : F] = \ell`$. These degrees are pairwise coprime, so $`\mathrm{Gal}(K/F)`$ is the product of the groups $`\mathrm{Gal}(F(2^{1/4})/F) = \{2^{1/4} \mapsto \pm 2^{1/4}\}`$ and $`\mathrm{Gal}(F(2^{1/\ell})/F) = \{2^{1/\ell} \mapsto \zeta_\ell^{\,k} 2^{1/\ell}\}`$, acting independently. As $`a \equiv 1 \pmod{8\ell}`$, $`\sigma_0`$ fixes $`\sqrt 2`$ and $`\zeta_\ell`$, so $`\sigma_0(2^{1/4}) = \pm 2^{1/4}`$ and $`\sigma_0(2^{1/\ell}) = \zeta_\ell^{\,c_\ell} 2^{1/\ell}`$. Composing $`\sigma_0`$ with a suitable $`\tau \in \mathrm{Gal}(K/F)`$ gives $`\sigma = \sigma_0 \tau`$ restricting to $`a`$ on $`F`$ and moving $`2^{1/4}`$ (if $`e \ge 1`$) and every $`2^{1/\ell}`$. Then $`\sigma \in C`$. $`\square`$
+
+**Lemma 11.** Let $`T`$ be a finite set of odd primes. The odd $`q`$ such that no $`p \in T`$ divides $`q`$ exactly once have density
+```math
+\prod_{p \in T} \Bigl( 1 - \frac{p - 1}{p^2} \Bigr) \le \exp\Bigl( -\frac12 \sum_{p \in T} \frac1p \Bigr).
+```
+
+**Proof.** The condition depends on $`q`$ modulo $`2 \prod_{p \in T} p^2`$. Modulo $`p^2`$, a proportion $`(p-1)/p^2`$ of residues is divisible by $`p`$ exactly once, and by the Chinese remainder theorem the conditions at different $`p`$ and at $`2`$ are independent. The bound uses $`1 - x \le e^{-x}`$ and $`(p-1)/p^2 \ge 1/(2p)`$. $`\square`$
+
+**Theorem 12 (deep traps are typical).** For every $`L \ge 1`$, the odd $`q`$ with $`\kappa_{\mathrm{trap}}(q) \ge L`$ have density $`1`$. So do the odd $`q`$ with $`\kappa \ge L`$, and in particular the Wieferich-type multipliers.
+
+**Proof.** Fix $`\varepsilon \gt 0`$. We choose finite, pairwise disjoint sets $`S_0, S_1, \dots, S_{L-1}, S_L`$ of odd primes, one after another.
+
+* $`S_0`$: a finite set of odd primes with $`\sum_{p \in S_0} 1/p \ge 2 \log((L+1)/\varepsilon)`$.
+* For $`1 \le i \le L - 1`$: let $`\mathcal{C}_i = S_0 \times \dots \times S_{i-1}`$, a finite set of tuples of distinct primes. For each $`c \in \mathcal{C}_i`$, the primes $`p`$ with $`E_i(c) \mid \mathrm{ord}_p(2)`$ have divergent reciprocal sum by Lemma 10, and remain so after removing the finitely many primes of $`S_0 \cup \dots \cup S_{i-1}`$. So there is a finite set $`S_i`$, disjoint from the earlier ones, with
+```math
+\sum_{p \in S_i,\ E_i(c) \mid \mathrm{ord}_p(2)} \frac1p \;\ge\; 2 \log \frac{(L+1)\,\lvert \mathcal{C}_i \rvert}{\varepsilon} \qquad \text{for every } c \in \mathcal{C}_i.
+```
+* $`S_L`$: likewise, with $`\mathcal{C}_L = S_0 \times \dots \times S_{L-1}`$ and, for $`c = (p_0, \dots, p_{L-1})`$, the condition $`p_{L-1} \mid \mathrm{ord}_r(2)`$ on $`r \in S_L`$ (Lemma 10 with $`E = p_{L-1}`$).
+
+Call $`q`$ *bad at stage $`0`$* if no $`p \in S_0`$ has $`p \parallel q`$, and *bad at stage $`i \ge 1`$* if for some $`c \in \mathcal{C}_i`$ no admissible $`p \in S_i`$ for $`c`$ has $`p \parallel q`$. By Lemma 11 and the choice of the sets, the odd $`q`$ bad at stage $`i`$ have density at most $`\lvert \mathcal{C}_i \rvert \cdot \varepsilon / ((L+1) \lvert \mathcal{C}_i \rvert) = \varepsilon/(L+1)`$ (with $`\lvert \mathcal{C}_0 \rvert = 1`$). So all but a set of upper density at most $`\varepsilon`$ of odd $`q`$ are bad at no stage.
+
+Such a $`q`$ contains a prime chain of length $`L`$. Pick $`p_0 \in S_0`$ with $`p_0 \parallel q`$. Given $`c = (p_0, \dots, p_{i-1}) \in \mathcal{C}_i`$, not being bad at stage $`i`$ gives $`p_i \in S_i`$ with $`p_i \parallel q`$ and $`E_i(c) \mid \mathrm{ord}_{p_i}(2)`$. At the last stage it gives $`r \in S_L`$ dividing $`q`$ with $`p_{L-1} \mid \mathrm{ord}_r(2)`$. The primes are distinct because the sets are disjoint. By Lemma 8, $`\kappa_{\mathrm{trap}}(q) \ge L`$ and $`\kappa \ge L`$.
+
+Since $`\varepsilon`$ was arbitrary, the exceptional set has density $`0`$. $`\square`$
+
+The proof gives no rate, and the convergence is very slow: the sets $`S_i`$ must contain primes whose reciprocal sums are large, so typical behaviour sets in only at enormous sizes. In the range one can search, deep traps are rare.
+
+### 6.4 The smallest deep traps
+
+**Computation.** A scan of all odd $`q \lt 12000`$ with $`\kappa \ge 2`$ (there are $`280`$), computing $`\kappa_{\mathrm{trap}}`$ through Proposition 4, finds $`\kappa_{\mathrm{trap}}(q) = 2`$ for exactly
 
 | $`q`$ | factorization | $`d`$ | $`g_0`$ | $`u_q`$ | $`\kappa`$ | $`\kappa_{\mathrm{trap}}`$ |
 | --- | --- | --- | --- | --- | --- | --- |
 | 7959 | $`3 \cdot 7 \cdot 379`$ | 378 | 21 | 189 | 3 | 2 |
+| 10533 | $`3 \cdot 3511`$ | 3510 | 10533 | 94797 | 3 | 2 |
 | 10887 | $`3 \cdot 19 \cdot 191`$ | 1710 | 57 | 171 | 2 | 2 |
 | 11571 | $`3 \cdot 7 \cdot 19 \cdot 29`$ | 252 | 21 | 63 | 2 | 2 |
 
-In particular, $`7959`$ is the smallest multiplier with a trap of depth $`2`$.
+and $`\kappa_{\mathrm{trap}}(q) \le 1`$ for every other $`q \lt 12000`$. In particular $`7959`$ is the smallest multiplier with a trap of depth $`2`$. The lower bounds $`\kappa_{\mathrm{trap}} \ge 2`$ are proved by hand below for $`7959`$ and $`10533`$; the others, and all upper bounds, rest on the computation.
 
-**Proof.** *Necessity.* By Theorem 7, some $`p \mid u_q^*`$ has $`\delta_p \ge 1`$, that is $`p^{\alpha + 1} \mid 2^o - 1`$ with $`o = \mathrm{ord}_{g_0}(2)`$ and $`\alpha = \alpha_p`$.
-
-If $`p`$ is not a Wieferich prime, then $`v_p(2^o - 1) = 1 + v_p(o)`$, so $`p^\alpha \mid \mathrm{ord}_{g_0}(2)`$. Since $`v_p(\mathrm{ord}_{p^\alpha}(2)) = \alpha - 1`$, another prime $`p_1 \mid g_0`$ must have $`p^\alpha \mid \mathrm{ord}_{p_1}(2)`$; and $`p_1 \mid g_0`$ forces $`p_1 \mid d`$. Moreover $`p \mid u_q^*`$ means $`\nu_p \ge \alpha + 1`$, so $`v_p(2^d - 1) \ge 2\alpha + 1`$, which forces $`p^{2\alpha} \mid d`$. Below $`12000`$:
-* $`p = 3`$, $`p_1 = 7`$ needs $`9 \mid d`$ and $`7 \mid d`$. With one further prime $`r \equiv 1 \pmod{63}`$: $`127`$ fails (its order is $`7`$) and $`379`$ gives $`7959`$. With two: $`19 \cdot 29`$ gives $`11571`$, and the next, $`19 \cdot 43`$, is too large.
-* $`p = 3`$, $`p_1 = 19`$ needs $`19 \mid d`$. The first prime whose order is divisible by $`19`$ is $`191`$ (order $`95`$), giving $`10887`$; the next, $`229`$, is too large.
-* $`p = 3`$ with $`p_1 \in \{13, 37, 73, \dots\}`$ exceeds $`12000`$ (for example $`111 \cdot 149`$ and $`39 \cdot 19 \cdot 53`$). Products in which $`p_1 \nmid d`$, such as $`3 \cdot 7 \cdot 13 \cdot 19`$ with $`d = 36`$, fail $`p_1 \mid g_0`$.
-* $`9 \mid q`$ needs $`81 \mid d`$, for instance via $`163`$, and $`9 \cdot 19 \cdot 163 \gt 12000`$.
-* $`p = 5`$ needs $`25 \mid d`$ (first via $`101`$) and a $`p_1`$ dividing $`d`$; already $`5 \cdot 11 \cdot 101`$ fails, as $`11 \nmid d = 100`$, and every admissible configuration exceeds $`12000`$.
-* $`p = 7`$ needs $`49 \mid d`$ (first via $`197`$), and $`7 \cdot 29 \cdot 197 \gt 12000`$.
-
-If $`p`$ is a Wieferich prime, then $`p \in \{1093, 3511\}`$, and $`\nu_p \ge 2`$ would need a prime $`r \equiv 1 \pmod p`$ dividing $`q`$, which is too large.
-
-*Sufficiency.* For the three survivors, $`\kappa_{\mathrm{trap}} = 2`$ by computation of $`\mathcal{G}_q`$ through Proposition 4. $`\square`$
-
-The case analysis is by hand. A machine scan of all odd $`q \lt 12000`$ with $`\kappa \ge 2`$ through Proposition 4 would confirm it independently and is cheap.
-
-**The trap of $`7959`$, by hand.** Here $`\mathrm{ord}_{379}(2) = 378`$ (as $`2^{189} \equiv -1`$, $`2^{126} \not\equiv 1`$, $`2^{54} \not\equiv 1 \pmod{379}`$), so $`d = 378`$, $`\nu_3 = 3`$, $`\nu_7 = 1`$, $`g_0 = 21`$, $`u_q = 189`$ and $`\kappa = 3`$.
+**$`7959`$.** Here $`\mathrm{ord}_{379}(2) = 378`$ (as $`2^{189} \equiv -1`$, $`2^{126} \not\equiv 1`$, $`2^{54} \not\equiv 1 \pmod{379}`$), so $`d = 378`$, $`\nu_3 = 3`$, $`\nu_7 = 1`$, $`g_0 = 21`$, $`u_q = 189`$ and $`\kappa = 3`$.
 1. Along a fibre, $`c_0`$ takes every value mod $`189`$, so some $`t \in V_q`$ has $`c_0(t) \equiv 1 \pmod{189}`$.
 2. A successor is $`z' \equiv 1 \pmod{189}`$ with $`z' \equiv 2^{-a} \pmod{7959}`$; compatibility mod $`21`$ means $`6 \mid a`$, which is possible. So $`m(t) \ge 2`$.
 3. Every successor is a dead end: $`6 \mid a = a_0(z')`$ gives $`2^a \equiv 1 \pmod 9`$, and $`z' \equiv 1 \pmod 9`$, so $`9 \mid 2^a z' - 1`$. As $`3 \parallel q`$, $`c_0(z') \equiv 0 \pmod 3`$, and $`z'`$ has no out-edge by Proposition 5.
 
-So $`t`$ is trapped with $`m(t) = 2`$. For $`11571`$ an explicit chain realizes depth $`2`$: for $`t = 415`$, integers $`w_1`$ (about $`450`$ digits) and $`w_2`$ with $`q w_1 + 1 = 2^k \cdot 415`$ and $`q w_2 + 1 = 2^{k'} w_1`$ have been computed and checked. Of the $`15876`$ classes of $`V_{11571}`$, $`4536`$ have an out-edge and $`1512`$ are trapped at depth exactly $`2`$; $`\delta_{\mathrm{dense}}(11571) = 16/3857`$.
+**$`10533`$.** Here the locking prime is the Wieferich prime $`3511`$, with $`\mathrm{ord}_{3511}(2) = 1755 = 3^3 \cdot 5 \cdot 13`$. So $`d = 3510`$, $`v_3(2^d - 1) = 1 + 3`$ gives $`\nu_3 = 3`$, and $`v_{3511}(2^d - 1) = 2`$ gives $`\nu_{3511} = 1`$. Hence $`u_q = 3^3 \cdot 3511`$, $`g_0 = q`$, $`u_q^* = 9`$ and $`\kappa = 3`$. Take $`t \in V_q`$ with $`c_0(t) \equiv 1 \pmod{u_q}`$. A successor $`z'`$ needs $`2^{-a} \equiv 1 \pmod q`$, that is $`a = d`$, which is possible. Then $`z' \equiv 1 \pmod{27}`$ and $`2^d \equiv 1 \pmod{81}`$, so $`27 \mid 2^d z' - 1`$, hence $`c_0(z') \equiv 0 \pmod 9`$, and $`z'`$ is a dead end. So $`m(t) = 2`$.
 
-Traps deeper than $`2`$ exist as well.
+For $`10533`$ the locking bound of Proposition 8 is $`3`$ ($`\delta_3 = 3`$, $`\nu_3 - \alpha_3 = 2`$), so that bound is not always attained.
 
-**Proposition 10 (a trap of depth $`3`$).** Let $`p_2`$ be a primitive prime divisor of $`2^{19494} - 1`$, let $`r^*`$ be a prime divisor of $`2^{p_2} - 1`$, and let $`q = 3 \cdot 19 \cdot p_2 \cdot r^*`$. Then $`\kappa_{\mathrm{trap}}(q) \ge 3`$.
+**A trap of depth $`3`$.** Let $`q = 3 \cdot 3511 \cdot 21067 = 221898711`$. Here $`21067`$ is prime with $`\mathrm{ord}_{21067}(2) = 21066 = 2 \cdot 3 \cdot 3511`$. So $`d = 2 \cdot 3^3 \cdot 5 \cdot 13 \cdot 3511`$, $`\nu_3 = 3`$, $`\nu_{3511} = 2`$ (as $`3511`$ is Wieferich and $`3511 \parallel d`$), $`\nu_{21067} = 0`$, hence $`u_q = 3^3 \cdot 3511^2`$, $`g_0 = 3 \cdot 3511`$ and $`\kappa = 3`$.
+* Every exponent compatible with a residue $`\equiv 1 \pmod{g_0}`$ is a multiple of $`\mathrm{ord}_{g_0}(2) = 3510`$, and for such $`a`$, $`v_3(2^a - 1) \ge 4`$ and $`v_{3511}(2^a - 1) \ge 2`$.
+* Take $`t \in V_q`$ with $`c_0(t) \equiv 1 + q \pmod{u_q}`$ (possible as in Lemma 8). Its successors satisfy $`z_1 \equiv 1 + q \pmod{3^3 \cdot 3511^2}`$, so $`2^{a} z_1 - 1 \equiv q`$ modulo that number, and $`c_0(z_1) \equiv 1 \pmod{3^2 \cdot 3511}`$.
+* The successors of any $`z_1`$ satisfy $`z_2 \equiv 1 \pmod{3^2 \cdot 3511}`$, so again $`3510 \mid a`$ and $`2^a \equiv 1 \pmod{81}`$; then $`9 \mid 2^a z_2 - 1`$, $`c_0(z_2) \equiv 0 \pmod 3`$, and $`z_2`$ is a dead end.
 
-**Proof.** *Setup.* $`19494 = 2 \cdot 3^3 \cdot 19^2`$, and $`p_2`$ exists by Zsigmondy's theorem, with $`\mathrm{ord}_{p_2}(2) = 19494`$; also $`\mathrm{ord}_{r^*}(2) = p_2`$. The four primes are distinct, $`q`$ is squarefree, and $`d = \mathrm{lcm}(2, 18, 19494, p_2) = 19494\, p_2`$. By Lemma 1(2), $`v_3(2^d - 1) = 1 + 3`$, so $`\nu_3 = 3`$. Since $`2^{18} \equiv 58 \not\equiv 1 \pmod{19^2}`$, $`v_{19}(2^d - 1) = 1 + 2`$, so $`\nu_{19} = 2`$. Both $`p_2`$ and $`r^*`$ divide $`u`$. Hence $`3^3 \cdot 19^2 \mid u_q`$, $`g_0 = q`$, and $`\kappa \ge 3`$.
-
-*The target.* Choose $`j`$ with $`u + j \equiv 1 + q \pmod{u_q}`$ and let $`t = 1 + qj`$. Then $`a_0(t) = d`$ and $`c_0(t) = u + 2^d j \equiv 1 + q \pmod{u_q}`$.
-
-*Every path from $`t`$ dies at step $`2`$.* Let $`t \to z_1 \to z_2`$ be a path, with $`a_i = a_0(z_i)`$.
-* Compatibility at the first edge gives $`2^{a_1} \equiv 1 \pmod{g_0}`$, in particular mod $`p_2`$, so $`19494 \mid a_1`$. By Lemma 1(2), $`2^{a_1} \equiv 1 \pmod{3^4 \cdot 19^3}`$. As $`z_1 \equiv 1 + q \pmod{3^3 \cdot 19^2}`$, we get $`q\, c_0(z_1) = 2^{a_1} z_1 - 1 \equiv q`$, so $`c_0(z_1) \equiv 1 \pmod{3^2 \cdot 19}`$.
-* Compatibility at the second edge gives $`2^{a_2} \equiv 1 \pmod{57}`$, so $`18 \mid a_2`$ and $`2^{a_2} \equiv 1 \pmod{27}`$. As $`z_2 \equiv c_0(z_1) \equiv 1 \pmod 9`$, we get $`9 \mid 2^{a_2} z_2 - 1`$, so $`c_0(z_2) \equiv 0 \pmod 3`$, and $`z_2`$ has no out-edge by Proposition 5.
-
-*A path of length $`2`$ exists.* The exponent $`a_1 = d`$ is compatible; let $`z_1`$ be a corresponding successor. Then $`c_0(z_1) \equiv 1 \pmod{57}`$ as above. At $`p \in \{p_2, r^*\}`$: if $`\nu_p = 1`$, then $`p \nmid u_q^*`$ and the lifts of Proposition 4(1) make $`c_0 \bmod p`$ arbitrary; if $`\nu_p \ge 2`$, then $`2^d \equiv 1 \pmod{p^{\nu_p + 1}}`$ gives $`c_0(z_1) \equiv 1 \pmod p`$ directly. So some lift has $`c_0 \equiv 1 \pmod{g_0}`$ and therefore an out-edge.
-
-So every path from $`t`$ has length at most $`2`$ and one of length $`2`$ exists. Since $`\kappa \ge 3`$, $`t`$ is trapped with $`m(t) = 3`$. $`\square`$
-
-The modulus produced here is astronomically large. The smallest $`q`$ with $`\kappa_{\mathrm{trap}}(q) \ge 3`$ is unknown.
+Paths of length $`2`$ exist: $`c_0(t) \equiv 1 \pmod{g_0}`$ gives a successor $`z_1`$, and $`c_0(z_1) \equiv 1 \pmod{g_0}`$ gives it a successor in turn. So $`L(t) = 2 \lt \kappa`$, $`t`$ is trapped, and $`m(t) = 3`$. The computation through Proposition 4 confirms $`\kappa_{\mathrm{trap}}(221898711) = 3`$. Whether this is the smallest $`q`$ with $`\kappa_{\mathrm{trap}} \ge 3`$ is not known.
 
 ## 7. Open questions
 
-1. **Smallest deep traps.** What is the smallest $`q`$ with $`\kappa_{\mathrm{trap}}(q) \ge 3`$? Configurations $`1093 \cdot p_1 \cdot r`$ with $`1093 \mid \mathrm{ord}_{p_1}(2)`$ may be much smaller than Proposition 10.
-2. **Unbounded depth.** Is $`\kappa_{\mathrm{trap}}`$ unbounded? A natural construction chains primes $`p_0 = 3, p_1, \dots, p_{L-1}`$ of $`g_0`$, each "locking" the earlier ones because suitable powers of them divide $`\mathrm{ord}_{p_i}(2)`$, so that each step of a path peels one prime off until $`c_0 \equiv 0 \pmod 3`$ is forced. Proposition 10 is the case $`L = 3`$.
-3. **Sharpness of the locking bound.** Is Proposition 8 attained when $`\delta_p \ge 2`$ and $`\nu_p - \alpha_p \ge 2`$, for example for $`g_0 = 57`$ with $`27 \mid d`$? Or do two primes of $`g_0`$ with one prime in $`u_q^*`$ never give depth $`3`$?
-4. **Several primes in $`u_q^*`$.** Is $`\kappa_{\mathrm{trap}} \le 1 + \max_p \lceil M_1(p)/\alpha_p \rceil`$ in general, or can interaction between primes add depth?
-5. **A formula.** Is $`\kappa_{\mathrm{trap}}(q)`$ determined by the local data $`(\alpha_p, \nu_p, \delta_p)`$ together with the graph on the primes of $`g_0`$ in which $`p`$ locks $`p'`$ when $`p'^{\,\alpha_{p'}} \mid \mathrm{ord}_p(2)`$?
-6. **Prime multipliers.** For prime $`q = p`$, $`\kappa \ge 2`$ holds exactly when $`p^3 \mid 2^{p-1} - 1`$. Would such a prime have $`\kappa_{\mathrm{trap}} \ge 2`$? Proposition 8 allows up to $`\nu_p`$.
-7. **Growth of dense orbits.** A branching heuristic, in which each exponent yields an odd predecessor with probability $`1/q`$, predicts $`\lvert R_q(t) \cap [1, X] \rvert \approx X^{\gamma_q}`$ for dense $`t`$, where $`q^{\gamma - 1} = 2^\gamma - 1`$: $`\gamma_3 = 1`$, $`\gamma_5 \approx 0.651`$, $`\gamma_{21} \approx 0.0868`$, $`\gamma_{39} \approx 0.0426`$, $`\gamma_{55} \approx 0.0292`$. So for $`q \ge 5`$ a dense backward orbit would have natural density $`0`$, although its closure has full Haar measure. Counting $`R_5(13) \cap [1, 2^{28}]`$ would test this.
-8. **Odd composite moduli.** Proposition 2 rules out odd prime powers as witnesses of a trap. Can the image of $`R_q(t)`$ in $`\prod_{p \text{ odd}} \mathbb{Z}_p`$ be Haar-null? Proposition 6 gives a small but positive proportion $`(d + q)/(qu)`$ modulo $`2^d - 1`$ for $`t = 1`$.
+1. **Smallest deep traps.** Let $`b(n)`$ be the least $`q`$ with $`\kappa_{\mathrm{trap}}(q) \ge n`$. Then $`b(1) = 21`$, $`b(2) = 7959`$ and $`b(3) \le 221898711`$. What is $`b(3)`$, and how does $`b(n)`$ grow?
+2. **Typical size.** Theorem 12 says $`\kappa_{\mathrm{trap}}(q) \to \infty`$ on a set of density $`1`$, without a rate. What is the normal order of $`\kappa(q)`$ and of $`\kappa_{\mathrm{trap}}(q)`$, and is their difference typically bounded?
+3. **Several primes in $`u_q^*`$.** Is $`\kappa_{\mathrm{trap}} \le 1 + \max_p \lceil M_1(p)/\alpha_p \rceil`$ in general, with $`M_1(p) = \min(\delta_p, \nu_p - \alpha_p)`$? It holds on every computed case, including $`221898711`$.
+4. **A formula.** Is $`\kappa_{\mathrm{trap}}(q)`$ determined by the local data $`(\alpha_p, \nu_p, \delta_p)`$ together with the graph on the primes of $`g_0`$ in which $`p`$ locks $`p'`$ when $`p'^{\,\alpha_{p'}} \mid \mathrm{ord}_p(2)`$? Lemma 8 and Proposition 8 are special cases of what such a formula would have to contain.
+5. **Prime multipliers.** For prime $`q = p`$, $`\kappa \ge 2`$ holds exactly when $`p^3 \mid 2^{p-1} - 1`$. Would such a prime have $`\kappa_{\mathrm{trap}} \ge 2`$? Proposition 8 allows up to $`\nu_p`$.
+6. **Growth of dense orbits.** A branching heuristic, in which each exponent yields an odd predecessor with probability $`1/q`$, predicts $`\lvert R_q(t) \cap [1, X] \rvert \approx X^{\gamma_q}`$ for dense $`t`$, where $`q^{\gamma - 1} = 2^\gamma - 1`$: $`\gamma_3 = 1`$, $`\gamma_5 \approx 0.651`$, $`\gamma_{21} \approx 0.0868`$, $`\gamma_{39} \approx 0.0426`$, $`\gamma_{55} \approx 0.0292`$. So for $`q \ge 5`$ a dense backward orbit would have natural density $`0`$, although its closure has full Haar measure. Counting $`R_5(13) \cap [1, 2^{28}]`$ would test this.
+7. **Odd composite moduli.** Proposition 2 rules out odd prime powers as witnesses of a trap. Can the image of $`R_q(t)`$ in $`\prod_{p \text{ odd}} \mathbb{Z}_p`$ be Haar-null? Proposition 6 gives a small but positive proportion $`(d + q)/(qu)`$ modulo $`2^d - 1`$ for $`t = 1`$.
 
 ## 8. Lean 4.35
 
